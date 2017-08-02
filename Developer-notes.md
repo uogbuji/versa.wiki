@@ -12,26 +12,6 @@ You should also have pypandoc installed, if possible. On Debian-ish systems:
 
 Actually at present, until pandoc supports Python 3 we have to generate an RST README by hand and then paste it into setup.py, as discussed below.
 
-You also need to have set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
-
-    # Tells distutils what package indexes you can push to
-    [distutils] 
-    index-servers =
-        pypi
-        pypitest
-
-    # authentication details for live PyPI
-    [pypi]
-    repository: https://pypi.python.org/pypi
-    username: {{your_username}}
-    password: {{your_password}}
-
-    # authentication details for test PyPI
-    [pypitest]
-    repository: https://testpypi.python.org/pypi
-    username: {{your_username}}
-    password: {{your_password}}
-
 ## Release
 
     #Update README.md
@@ -40,14 +20,16 @@ You also need to have set up `index-servers` in [`~/.pypirc`](https://docs.pytho
     pandoc -t rst README.md > /tmp/README.rst 
     #Next copy the contents of /tmp/README.rst into the LONGDESC constant in setup.py
     #Upload to PyPI Test
-    python setup.py sdist upload -r pypitest
+    python setup.py sdist #Then check the contents of dist folder
+    twine upload dist/* -r testpypi
 
 Now check the [updated package page](https://testpypi.python.org/pypi/versa). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
 
     #Upload to PyPI
-    python setup.py sdist upload -r pypi
+    python setup.py sdist #Then check the contents of dist folder
+    twine upload dist/*
     #Select tag name, update according to released version
-    export RELEASETAG=v0.2.8 #This works for bash. Tweak to taste.
+    export RELEASETAG=v0.3.6 #This works for bash. Tweak to taste.
     #Tag release
     git tag -am "Release of version $RELEASETAG" $RELEASETAG #Must be double, not single quotes
     #Push the tag to Github
@@ -55,3 +37,19 @@ Now check the [updated package page](https://testpypi.python.org/pypi/versa). Fo
     #Hmm how about git push --tags origin master ?
     #Bump version for next release
     vi tools/py/version.py
+
+Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
+
+    [distutils]
+    index-servers=
+        pypi
+        testpypi
+
+    [pypi]
+    username = <your user name goes here>
+    password = <your live password optionally goes here>
+
+    [testpypi]
+    repository = https://testpypi.python.org/pypi
+    username = <your user name goes here>
+    password = <your test password goes here>
