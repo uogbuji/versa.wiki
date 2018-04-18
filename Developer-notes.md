@@ -30,13 +30,10 @@ Now check the [updated package page](https://testpypi.python.org/pypi/versa). Fo
     twine upload dist/*
     #Select tag name, update according to released version
     export RELEASETAG=v0.3.6 #This works for bash. Tweak to taste.
-    #Tag release
-    git tag -am "Release of version $RELEASETAG" $RELEASETAG #Must be double, not single quotes
-    #Push the tag to Github
-    git push origin $RELEASETAG
-    #Hmm how about git push --tags origin master ?
-    #Bump version for next release
-    vi tools/py/version.py
+
+[Create release online](https://github.com/uogbuji/versa/releases)
+
+## One-time step per developer: Preparation for pushing to PyPI
 
 Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
@@ -53,3 +50,13 @@ Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have se
     repository = https://testpypi.python.org/pypi
     username = <your user name goes here>
     password = <your test password goes here>
+
+## Obsolete release tagging/creation
+
+    #Tag release
+    git tag -am "Release of version $RELEASETAG" $RELEASETAG #Must be double, not single quotes
+    #Push the tag to Github
+    git push origin $RELEASETAG
+    #Hmm how about git push --tags origin master ?
+    #Bump version for next release
+    vi tools/py/version.py
