@@ -19,8 +19,9 @@ Then on cmdline:
 
     vi README.md    #Update as needed
 
-    #Upload to PyPI
-    python setup.py sdist #Then check the contents of dist folder
+    # Upload to PyPI
+    # https://pypa-build.readthedocs.io/en/stable/
+    python -m build #Then check the contents of dist folder
     twine upload dist/*
 
 Note: You can test using `twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
